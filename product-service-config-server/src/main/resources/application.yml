@@ -1,0 +1,19 @@
+server:
+  port: ${SERVER_PORT:8888}
+
+spring:
+  application:
+    name: product-service-config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_REPO_URI:https://github.com/spring-cloud-samples/config-repo}
+          default-label: ${CONFIG_REPO_LABEL:main}
+          clone-on-start: ${CONFIG_REPO_CLONE_ON_START:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
