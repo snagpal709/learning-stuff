@@ -23,19 +23,33 @@
     <description>Product Service</description>
 
     <modules>
-<!--        <module>product-service-core</module>-->
-<!--        <module>product-service-adapter</module>-->
+        <!--        <module>product-service-core</module>-->
+        <!--        <module>product-service-adapter</module>-->
         <module>product-service-deploy</module>
         <module>product-service-config-server</module>
+        <module>product-service-adapter</module>
     </modules>
 
     <properties>
         <java.version>25</java.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
+        <lombok.version>1.18.48</lombok.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>com.example</groupId>
+                <artifactId>product-service-adapter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+                <scope>provided</scope>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
@@ -45,5 +59,23 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
