@@ -8,7 +8,8 @@ spring:
     config:
       server:
         git:
-          uri: ${CONFIG_REPO_URI:https://github.com/spring-cloud-samples/config-repo}
+          uri: ${CONFIG_REPO_URI:https://github.com/snagpal709/learning-stuff}
+          search-paths: config-files
           default-label: ${CONFIG_REPO_LABEL:main}
           clone-on-start: ${CONFIG_REPO_CLONE_ON_START:false}
 
