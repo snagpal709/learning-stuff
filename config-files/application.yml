@@ -8,6 +8,11 @@ spring:
 
 logging:
   structured:
+    json:
+      add:
+        service.name: ${spring.application.name}
+        service.environment: ${spring.profiles.active:local}
+        service.instance: ${HOSTNAME:local}
     format:
       console: logstash
   level:
