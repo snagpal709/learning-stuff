@@ -18,3 +18,8 @@ logging:
   level:
     root: INFO
     com.example.productservice: DEBUG
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
