@@ -28,6 +28,7 @@
         <module>product-service-deploy</module>
         <module>product-service-config-server</module>
         <module>product-service-adapter</module>
+        <module>analytics-service-parent</module>
     </modules>
 
     <properties>
