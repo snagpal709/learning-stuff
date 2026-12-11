@@ -4,6 +4,6 @@ analytics:
       host: localhost
       port: 6379
 
-spring:
-  mongodb:
-    uri: "mongodb://admin:admin123@localhost:27017/analyticsservice?authSource=admin"
+#spring:
+#  mongodb:
+#    uri: "mongodb://admin:admin123@localhost:27017/analyticsservice?authSource=admin"
